@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medolingo Academy | Teachers Portal</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden; /* Prevents double scrollbars */
+            background-color: #F8FAFC;
+        }
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The iframe source will be set dynamically via JS -->
+    <iframe id="appFrame" src=""></iframe>
+
+    <script>
+        // 1. Put your published Google Apps Script Web App URL here
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwjpFzFt_hsMYlPIEWCXsl_xeiemyCOn6EYfUSv48ij8KZBTBd_jejDYCcXI2QZA9dz/exec";
+
+        // 2. Read the "?code=" parameter from the current URL if applicable (e.g. for auto login)
+        const urlParams = new URLSearchParams(window.location.search);
+        const teacherCode = urlParams.get('code');
+
+        // 3. Build the final URL
+        let finalUrl = WEB_APP_URL;
+        if (teacherCode) {
+            finalUrl += "?code=" + encodeURIComponent(teacherCode);
+        }
+
+        // 4. Load the iframe
+        document.getElementById('appFrame').src = finalUrl;
+    </script>
+
+</body>
+</html>
